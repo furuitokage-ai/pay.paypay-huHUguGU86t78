@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>ざーこざーこ😂🫵</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at top, #111827, #020617);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #fff;
+      position: relative;
+      cursor: default;
+    }
+
+    .center-message {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      pointer-events: none;
+      text-align: center;
+      text-shadow: 0 0 12px rgba(0, 0, 0, 0.8);
+    }
+
+    .center-message h1 {
+      font-size: clamp(28px, 6vw, 60px);
+      margin-bottom: 8px;
+    }
+
+    .center-message p {
+      font-size: clamp(14px, 3vw, 18px);
+      opacity: 0.7;
+    }
+
+    #taunt-container {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .taunt {
+      position: absolute;
+      font-size: clamp(16px, 4vw, 32px);
+      white-space: nowrap;
+      user-select: none;
+      filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.7));
+      animation: pop 3.8s ease-out forwards;
+    }
+
+    @keyframes pop {
+      0% {
+        transform: scale(0.6) translateY(0);
+        opacity: 0;
+      }
+      15% {
+        transform: scale(1.1) translateY(-10px);
+        opacity: 1;
+      }
+      60% {
+        transform: scale(1) translateY(-20px);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1.4) translateY(-40px);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="taunt-container"></div>
+
+  <div class="center-message">
+    <h1>ざーこざーこ 😂🫵</h1>
+  </div>
+
+  <script>
+    const container = document.getElementById("taunt-container");
+
+    const messages = [
+      "ざーこざーこ😂🫵",
+      "いぐいぐいぐ爆笑爆笑爆笑",
+      "うんこうんこ笑笑",
+      "😂🫵😂🫵",
+      "やきにくの肉汁❤️‍🔥"
+    ];
+
+    function randomItem(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function spawnTaunt() {
+      const el = document.createElement("div");
+      el.className = "taunt";
+      el.textContent = randomItem(messages);
+
+      // 画面のランダム位置
+      const x = Math.random() * 100; // vw
+      const y = Math.random() * 100; // vh
+
+      el.style.left = x + "vw";
+      el.style.top = y + "vh";
+
+      // ちょっと色変える
+      const colors = ["#f97316", "#22c55e", "#38bdf8", "#e11d48", "#a855f7", "#facc15"];
+      el.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+      container.appendChild(el);
+
+      // しばらくしたら消す（DOM爆発防止）
+      setTimeout(() => {
+        el.remove();
+      }, 3800);
+    }
+
+    // 永遠に生やし続ける
+    setInterval(spawnTaunt, 140);
+
+    // 最初にちょっとだけ一気に出す
+    for (let i = 0; i < 20; i++) {
+      setTimeout(spawnTaunt, i * 60);
+    }
+  </script>
+</body>
+</html>
